@@ -1,6 +1,6 @@
 ---
 name: judge
-description: Judge the written rules (judge tests) over the files you change, and record the judgements in the commit message, before every commit in a repository that has `__judges__/` folders or `*.judge.md` files. Use before editing a file under such a rule, and before every `git commit`.
+description: Judge the written rules (judge tests) over the files you change, and record the judgements in the commit message, before every commit in a repository that has `__judges__/` folders or `*.judge.md` files. Use before every `git commit`, and when a commit is refused by `judge verify`.
 ---
 
 # judge
