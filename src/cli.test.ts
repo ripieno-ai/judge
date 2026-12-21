@@ -70,7 +70,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  rmSync(repo, { recursive: true, force: true });
+  // A git process detached by the commit (auto gc, a user's global hook) can still be writing
+  // into .git; rmSync retries ENOTEMPTY only when asked to.
+  rmSync(repo, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
 describe("the commit-msg gate", () => {
