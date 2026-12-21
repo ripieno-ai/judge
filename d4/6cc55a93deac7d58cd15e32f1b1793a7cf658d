@@ -1,0 +1,89 @@
+README.md
+  s_b5bc3c8e2a459c::t_108502b8574dbd 3-6,8-10,114-146
+examples/README.md
+  s_07c089d8ea3b24::t_9daf35822ef9b2 3-5,7-30,37-38
+examples/bounded-external-calls/README.md
+  s_07c089d8ea3b24::t_981a66492ecc8c 1-17
+examples/bounded-external-calls/src/__judges__/bounded-external-calls.md
+  s_b5bc3c8e2a459c::t_aa7899a4575993 1-43
+examples/bounded-external-calls/src/status-client.ts
+  s_b5bc3c8e2a459c::t_c14ac08567766f 1,3-7,9-10
+examples/errors-users-can-act-on/README.md
+  s_07c089d8ea3b24::t_7c230738cbdd2c 1,3,5,8,11,13,16
+examples/errors-users-can-act-on/src/__judges__/errors-users-can-act-on.md
+  s_b5bc3c8e2a459c::t_0fed361e55bbaa 1,3-7,11,14,17,20,25,28,31,34-36
+examples/errors-users-can-act-on/src/messages.ts
+  s_b5bc3c8e2a459c::t_88f9cbd3f1b523 1-5
+examples/fail-closed-guards/README.md
+  s_07c089d8ea3b24::t_3797b0c8cd7875 1,3,5,9,11,15,17,20
+examples/fail-closed-guards/src/__judges__/fail-closed-guards.md
+  s_b5bc3c8e2a459c::t_319ad401ae9276 1-49
+examples/fail-closed-guards/src/can-spend.ts
+  s_b5bc3c8e2a459c::t_b2949b0a15b642 1-9
+examples/idempotent-event-handlers/README.md
+  s_07c089d8ea3b24::t_c2bcffe68fb0fa 1-20
+examples/idempotent-event-handlers/src/__judges__/idempotent-event-handlers.md
+  s_b5bc3c8e2a459c::t_bc4e2637485772 1-58
+examples/idempotent-event-handlers/src/on-payment-succeeded.ts
+  s_b5bc3c8e2a459c::t_03f386db961bc4 1-17
+examples/migrations-run-beside-old-code/README.md
+  s_07c089d8ea3b24::t_678afb141ee4ee 1-17
+examples/migrations-run-beside-old-code/migrations/0042_add_assignee_id.sql
+  s_b5bc3c8e2a459c::t_5a0968a3d31380 1-3
+examples/migrations-run-beside-old-code/migrations/__judges__/migrations-run-beside-old-code.md
+  s_b5bc3c8e2a459c::t_aa13c24523ab99 1-39
+examples/no-lost-updates/README.md
+  s_07c089d8ea3b24::t_9659c7488f8487 1-21
+examples/no-lost-updates/src/__judges__/no-lost-updates.md
+  s_07c089d8ea3b24::t_7dd1e728d60291 1-58
+examples/no-lost-updates/src/wallet.ts
+  s_b5bc3c8e2a459c::t_4bb0cd108c3426 1-10
+examples/no-personal-data-in-logs/README.md
+  s_07c089d8ea3b24::t_2725197af07608 1-17
+examples/own-workspace-only/README.md
+  s_07c089d8ea3b24::t_f346479ca5411c 1-17
+examples/tests-prove-their-name/README.md
+  s_07c089d8ea3b24::t_542974351468ee 1,3,5,8-10,14,16,19
+examples/tests-prove-their-name/src/token.test.ts
+  s_07c089d8ea3b24::t_c311080ac3056c 3,5-7,9-15
+examples/untrusted-text-is-data/README.md
+  s_07c089d8ea3b24::t_b6d46cd31f5ed7 1-17
+examples/untrusted-text-is-data/src/__judges__/untrusted-text-is-data.md
+  s_07c089d8ea3b24::t_3094a818d73365 1-48
+examples/untrusted-text-is-data/src/summarize-issue.ts
+  s_b5bc3c8e2a459c::t_24fcca523dde6d 1-12
+examples/no-personal-data-in-logs/src/__judges__/no-personal-data-in-logs.md
+  s_b5bc3c8e2a459c::t_35ef8a636824ca 1,3-7,11,14,17,20,25,28-32,35,38
+examples/no-personal-data-in-logs/src/ask.ts
+  s_b5bc3c8e2a459c::t_3ec2a7711a4fcf 1-2,4,6,8-9
+examples/own-workspace-only/src/__judges__/own-workspace-only.md
+  s_b5bc3c8e2a459c::t_03c8e850bad158 1-55
+examples/own-workspace-only/src/invoice-routes.ts
+  s_b5bc3c8e2a459c::t_13495a5415c919 1-12
+examples/tests-prove-their-name/src/__judges__/tests-prove-their-name.md
+  s_b5bc3c8e2a459c::t_028e8f3c20b4b4 1,3-6,10,13-15,19,22-23,29,32-33,37,40-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d46cc55a93deac7d58cd15e32f1b1793a7cf658d",
+  "prompts": {},
+  "sessions": {
+    "s_07c089d8ea3b24": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb599ade-2024-4602-a433-db246a62a75c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ibrahim Dolapci <ibrahimdolapci@ripieno.ai>"
+    },
+    "s_b5bc3c8e2a459c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bcb086e-8791-4eac-80df-550d714234e0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ibrahim Dolapci <ibrahimdolapci@ripieno.ai>"
+    }
+  }
+}
