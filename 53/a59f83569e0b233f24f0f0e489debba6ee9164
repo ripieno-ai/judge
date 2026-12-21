@@ -1,0 +1,19 @@
+package.json
+  s_8f582d670624c1::t_197a5637af83d3 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "53a59f83569e0b233f24f0f0e489debba6ee9164",
+  "prompts": {},
+  "sessions": {
+    "s_8f582d670624c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_8f582d670624c1",
+        "model": "unknown"
+      },
+      "human_author": "Ibrahim Dolapci <ibrahimdolapci@ripieno.ai>"
+    }
+  }
+}
