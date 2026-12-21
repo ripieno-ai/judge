@@ -1,6 +1,6 @@
 {
   "name": "@ripieno/judge",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "LLM-as-a-judge tests for your code: plain-English rules your AI coding agent (Claude Code, Codex, Cursor, Gemini CLI) must judge before every git commit.",
   "keywords": [
     "llm-as-a-judge",
