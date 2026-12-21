@@ -1,0 +1,19 @@
+README.md
+  s_07c089d8ea3b24::t_5c21069a74b6ab 17-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72e11096174f4c14e7ad406823e42ea88804e644",
+  "prompts": {},
+  "sessions": {
+    "s_07c089d8ea3b24": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb599ade-2024-4602-a433-db246a62a75c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ibrahim Dolapci <ibrahimdolapci@ripieno.ai>"
+    }
+  }
+}
