@@ -42,7 +42,6 @@
     "!dist/**/*.test.*",
     "skills",
     "README.md",
-    "DESIGN.md",
     "LICENSE"
   ],
   "scripts": {

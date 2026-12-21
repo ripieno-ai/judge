@@ -109,7 +109,8 @@ If the agent forgets, the hook stops the commit and tells it exactly what is mis
    `Judge: src/admin/report.ts own-customer-only waived -- the operator report reads every customer`.
 
 Files no rule covers need nothing, so adding judge to a repository costs nothing until the first
-rule is written.
+rule is written. Deleted files need nothing either, and merge commits are not checked: they join
+commits that were judged on their own branches.
 
 ## Writing a good rule
 
@@ -143,9 +144,7 @@ with a model as the reader.
 judge runs no model of its own, and a file no rule covers costs nothing.
 
 **Can the agent just write "pass"?** It can claim a pass, but the claim must cite a line that is
-really in the committed file, and it is recorded in history for review. The hook proves the
-judgement was made for this exact content; it cannot prove it was honest. For an independent
-check, run `judge verify --range` in CI or have a second agent judge.
+really in the committed file, and it stays in history for review. See [Limits](#limits).
 
 **Why the commit message and not a file?** A commit's content never changes, so a judgement in its
 message is bound to exactly that content, forever, with nothing to cache or clean up.
@@ -153,9 +152,22 @@ message is bound to exactly that content, forever, with nothing to cache or clea
 **Does it work without an AI agent?** Yes: a person can read the brief, judge the file and write the
 line. The hook does not care who judged.
 
+## Limits
+
+- **The hook proves a judgement was made, not that it was honest.** It checks that every judgement
+  is there, for this exact content, with evidence that exists. It can be skipped with
+  `--no-verify`. For an independent check, run `judge verify --range` in CI or have a second agent
+  judge.
+- **Squash merges drop the trailers** of the commits they replace: run
+  `judge verify --range <base>..<branch>` before squashing.
+- **Only changed files are judged.** A change to a file another file depends on does not judge the
+  dependent; where that matters, write a rule over the file that changes.
+- **Paths with spaces** are not supported in trailers yet.
+
 ## Status
 
-v0. The design is in [DESIGN.md](DESIGN.md). Issues and ideas are welcome.
+v0. Issues and ideas are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) explains how the code is laid
+out.
 
 ## License
 
