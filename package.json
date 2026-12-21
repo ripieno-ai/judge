@@ -48,6 +48,7 @@
     "build": "tsc -p tsconfig.build.json",
     "format": "prettier --write .",
     "lint": "prettier --check . && eslint .",
+    "prepublishOnly": "pnpm run typecheck && pnpm run lint && pnpm test",
     "test": "tsc -p tsconfig.build.json && vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -67,5 +68,8 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
