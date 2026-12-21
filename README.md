@@ -13,15 +13,19 @@ the code judges it, with the model it already runs on.
 
 ## Why
 
-Every team has rules that matter and that no tool checks:
+If you code with AI agents, you have a list of things you keep telling them not to do:
 
-- _Logs never contain a password, token or card number._
-- _Money is counted in whole cents, never in floating point._
-- _Every query reads only the current customer's rows._
+- _Silence an error instead of fixing it: a `catch` that returns an empty list._
+- _Cover a missing setting with a default: `process.env.API_URL ?? "http://localhost:3000"`._
+- _Write a test that mocks the very code it is testing._
 
-A linter sees text, not meaning; a unit test checks one case. These rules live in a reviewer's head,
-and AI agents now write more code than reviewers can read. judge turns each rule into a test that
-an agent has to answer for, on every change, before the commit exists.
+Each one makes the work look done when it is not. Unit and integration tests stay green, because
+the code runs; a linter sees valid code. Only reading catches it. An instruction in `AGENTS.md` is a
+request that nothing checks, and nobody has time to read every line an agent writes.
+
+judge adds a third kind of test next to unit and integration tests: one that reads the code instead
+of running it. Each rule becomes a test the agent has to answer for, on every change, before the
+commit exists.
 
 ## Thirty seconds
 
@@ -29,50 +33,60 @@ A rule is a Markdown file. Put it in a `__judges__/` folder and it covers that f
 below it:
 
 ````md
-<!-- src/__judges__/money-in-cents.md -->
+<!-- src/__judges__/no-silenced-errors.md -->
 
-# Money is counted in whole cents, never in floating point
+# An error is handled or passed on, never silenced
 
-Does this file keep every money amount as a whole number of cents, never as a floating-point number
-such as `19.99`? Turning cents into a string only to show it is fine.
+Does every `catch` in this file either pass the error on or handle a case it names? A `catch` that
+swallows the error and carries on as if the call had worked fails.
 
 ## Fails
 
-### Looks careful, isn't: rounding a total still computed in floats
+### Looks handled, isn't: logged, then carries on as if it worked
 
 ```ts
-const total = Math.round(price * quantity * 100) / 100;
+try {
+  await payments.charge(order);
+} catch (error) {
+  logger.error("charge failed", error);
+}
+await orders.markPaid(order.id);
 ```
 
 ## Passes
 
-### Looks like a float, is only shown
+### Looks swallowed, isn't: one named case is the answer, the rest is passed on
 
 ```ts
-const label = `$${(totalInCents / 100).toFixed(2)}`;
+try {
+  return { kind: "found", user: await users.get(id) };
+} catch (error) {
+  if (error instanceof NotFoundError) return { kind: "missing" };
+  throw error;
+}
 ```
 ````
 
-An agent changes `src/cart.ts` and commits without judging it:
+An agent changes `src/invoices.ts` and commits without judging it:
 
 ```
-$ git commit -m "Add the cart total"
+$ git commit -m "List a customer's invoices"
 judge: refused the staged changes: 1 problem
 
-  ✗ src/cart.ts × money-in-cents: not judged
-      judge it against src/__judges__/money-in-cents.md, then add: Judge: src/cart.ts money-in-cents pass @<line> "<quote>"
+  ✗ src/invoices.ts × no-silenced-errors: not judged
+      judge it against src/__judges__/no-silenced-errors.md, then add: Judge: src/invoices.ts no-silenced-errors pass @<line> "<quote>"
 ```
 
 It judges the file (in a fresh, read-only subagent where it can). If the code breaks the rule, it
 fixes the code. If the code keeps it, it adds the judge's line to the commit message:
 
 ```
-Add the cart total
+List a customer's invoices
 
-Judge: src/cart.ts money-in-cents pass @8 "total + line.priceInCents * line.quantity"
+Judge: src/invoices.ts no-silenced-errors pass @7 "throw new Error("
 ```
 
-The hook checks that the quote really starts on line 8 of the staged file, and the commit goes
+The hook checks that the quote really starts on line 7 of the staged file, and the commit goes
 through. More in [examples/](examples).
 
 ## Quick start
@@ -110,7 +124,7 @@ If the agent forgets, the hook stops the commit and tells it exactly what is mis
 5. **Calibration:** a new or changed rule first has to pass its own examples, judged without their
    labels. A rule the judge gets wrong is unclear, and gets fixed before it gates anything.
 6. **Waivers** are exceptions in the open, reviewed with the commit and valid for that commit only:
-   `Judge: src/admin/report.ts own-customer-only waived -- the operator report reads every customer`.
+   `Judge: src/import/legacy.ts no-silenced-errors waived -- the old importer skips bad rows on purpose until it is removed`.
 
 Files no rule covers need nothing, so adding judge to a repository costs nothing until the first
 rule is written. Deleted files need nothing either, and merge commits are not checked: they join
@@ -121,7 +135,7 @@ commits that were judged on their own branches.
 - One rule, one question. Ask it so the judge can answer pass or fail from the file in front of it.
 - Give each side at least two examples, and make one of them the near miss: code that looks right
   but fails, or looks wrong but passes. Those teach the judge where the line is.
-- Say what a file with nothing to check gets ("a file that logs nothing keeps the rule").
+- Say what a file with nothing to check gets ("a file with no `try`/`catch` keeps the rule").
 - If a linter, a type check or a unit test can decide it, put it there instead.
 
 ## Commands

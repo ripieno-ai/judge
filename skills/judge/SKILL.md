@@ -22,9 +22,9 @@ unless its message carries a judgement for every changed file × every rule over
    blank line:
 
    ```
-   Bound the order counts to the current customer
+   List a customer's invoices
 
-   Judge: src/orders.ts own-customer-only pass @12 "WHERE customer_id = $1"
+   Judge: src/invoices.ts no-silenced-errors pass @7 "throw new Error("
    ```
 
    The quote must start on the cited line of the staged file. The hook checks it.
@@ -76,5 +76,5 @@ The question the judge answers, and any file that helps decide it.
 ````
 
 Give each side at least two examples, one of them a near miss, and say what a file with nothing to
-check gets ("a file that logs nothing keeps the rule"). A rule a linter, type check or unit test
+check gets ("a file with no `try`/`catch` keeps the rule"). A rule a linter, type check or unit test
 could decide belongs there, not here.
