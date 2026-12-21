@@ -22,9 +22,9 @@ unless its message carries a judgement for every changed file × every rule over
    blank line:
 
    ```
-   List a customer's invoices
+   Spread retries past the rate limit
 
-   Judge: src/invoices.ts no-silenced-errors pass @7 "throw new Error("
+   Judge: src/retry.ts comments-say-why pass @5 "The provider's rate limit resets every second"
    ```
 
    The quote must start on the cited line of the staged file. The hook checks it.
@@ -76,5 +76,5 @@ The question the judge answers, and any file that helps decide it.
 ````
 
 Give each side at least two examples, one of them a near miss, and say what a file with nothing to
-check gets ("a file with no `try`/`catch` keeps the rule"). A rule a linter, type check or unit test
+check gets ("a file with no comments keeps the rule"). A rule a linter, type check or unit test
 could decide belongs there, not here.

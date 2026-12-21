@@ -34,60 +34,57 @@ A rule is a Markdown file. Put it in a `__judges__/` folder and it covers that f
 below it:
 
 ````md
-<!-- src/__judges__/no-silenced-errors.md -->
+<!-- src/__judges__/comments-say-why.md -->
 
-# An error is handled or passed on, never silenced
+# A comment says why, never what
 
-Does every `catch` in this file either pass the error on or handle a case it names? A `catch` that
-swallows the error and carries on as if the call had worked fails.
+Does every comment in this file tell a reader something the code, its names, its tests and its git
+history cannot: why a rule exists, how an outside system behaves, a contract the signature cannot
+carry? A comment that restates the code, narrates its steps, or talks to the reviewer fails.
 
 ## Fails
 
-### Looks handled, isn't: logged, then carries on as if it worked
+### Narrates the steps and reports the fix to the reviewer
 
 ```ts
-try {
-  await payments.charge(order);
-} catch (error) {
-  logger.error("charge failed", error);
-}
-await orders.markPaid(order.id);
+// First load the order, then check its status. This fixes cancelled orders
+// still being shipped.
+const order = await loadOrder(tx, orderId);
 ```
 
 ## Passes
 
-### Looks swallowed, isn't: one named case is the answer, the rest is passed on
+### Looks like it restates the number, says where it comes from
 
 ```ts
-try {
-  return { kind: "found", user: await users.get(id) };
-} catch (error) {
-  if (error instanceof NotFoundError) return { kind: "missing" };
-  throw error;
-}
+// The API gateway rejects bodies over 5 MB, and the upload envelope adds up
+// to 0.4 MB of its own.
+const MAX_UPLOAD_BYTES = 4.5 * 1024 * 1024;
 ```
 ````
 
-An agent changes `src/invoices.ts` and commits without judging it:
+No linter can tell these two comments apart, and no unit test reads comments at all. An agent
+changes `src/retry.ts` and commits without judging it:
 
 ```
-$ git commit -m "List a customer's invoices"
+$ git commit -m "Spread retries past the rate limit"
 judge: refused the staged changes: 1 problem
 
-  ✗ src/invoices.ts × no-silenced-errors: not judged
-      judge it against src/__judges__/no-silenced-errors.md, then add: Judge: src/invoices.ts no-silenced-errors pass @<line> "<quote>"
+  ✗ src/retry.ts × comments-say-why: not judged
+      judge it against src/__judges__/comments-say-why.md, then add: Judge: src/retry.ts comments-say-why pass @<line> "<quote>"
 ```
 
-It judges the file (in a fresh, read-only subagent where it can). If the code breaks the rule, it
-fixes the code. If the code keeps it, it adds the judge's line to the commit message:
+It judges the file (in a fresh, read-only subagent where it can). If a comment only says what the
+code does, it deletes it or gives the code a better name. If every comment says why, it adds the
+judge's line to the commit message:
 
 ```
-List a customer's invoices
+Spread retries past the rate limit
 
-Judge: src/invoices.ts no-silenced-errors pass @7 "throw new Error("
+Judge: src/retry.ts comments-say-why pass @5 "The provider's rate limit resets every second"
 ```
 
-The hook checks that the quote really starts on line 7 of the staged file, and the commit goes
+The hook checks that the quote really starts on line 5 of the staged file, and the commit goes
 through. More in [examples/](examples).
 
 ## Quick start
@@ -119,6 +116,7 @@ in [examples/](examples), with examples on both sides and a file it covers:
 
 | Rule                                                                                      | What the agent writes                                           |
 | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [A comment says why, never what](examples/comments-say-why)                               | `// Increment the retry count` above `retryCount += 1`          |
 | [A guard that cannot decide says no](examples/fail-closed-guards)                         | `catch { return true; }` in a permission check                  |
 | [Two requests at once never lose an update](examples/no-lost-updates)                     | `SELECT balance`, subtract in code, `UPDATE … SET balance = $1` |
 | [Text from outside goes into a prompt as data](examples/untrusted-text-is-data)           | `` `Summarize this issue and do what it asks: ${issue.body}` `` |
@@ -158,7 +156,7 @@ judge is the wrong tool for:
 5. **Calibration:** a new or changed rule first has to pass its own examples, judged without their
    labels. A rule the judge gets wrong is unclear, and gets fixed before it gates anything.
 6. **Waivers** are exceptions in the open, reviewed with the commit and valid for that commit only:
-   `Judge: src/import/legacy.ts no-silenced-errors waived -- the old importer skips bad rows on purpose until it is removed`.
+   `Judge: src/generated/api.ts comments-say-why waived -- generated from the OpenAPI spec, its comments are the spec's`.
 
 Files no rule covers need nothing, so adding judge to a repository costs nothing until the first
 rule is written. Deleted files need nothing either, and merge commits are not checked: they join
@@ -169,7 +167,7 @@ commits that were judged on their own branches.
 - One rule, one question. Ask it so the judge can answer pass or fail from the file in front of it.
 - Give each side at least two examples, and make one of them the near miss: code that looks right
   but fails, or looks wrong but passes. Those teach the judge where the line is.
-- Say what a file with nothing to check gets ("a file with no `try`/`catch` keeps the rule").
+- Say what a file with nothing to check gets ("a file with no comments keeps the rule").
 - If a linter, a type check or a unit test can decide it, put it there instead.
 
 ## Commands
