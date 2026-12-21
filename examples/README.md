@@ -1,22 +1,41 @@
 # Examples
 
-Three things coding agents keep doing however often you tell them not to. Each one makes the work
-look done when it is not: the tests are green, a linter sees valid code, and only reading shows the
-problem. Each folder is a tiny project: a rule in `src/__judges__/`, and a file it covers.
+Ten things coding agents keep getting wrong however often you tell them. Each one looks done when
+it is not: the tests are green, a linter sees valid code, and only reading shows the problem. Each
+folder is a tiny project: a rule in a `__judges__/` folder, and a file it covers that passes.
 
-| Example                                          | The rule                                                            | What the agent writes                                            |
-| ------------------------------------------------ | ------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [no-silenced-errors](no-silenced-errors)         | An error is handled or passed on, never silenced                    | `catch { return []; }`                                           |
-| [no-config-fallbacks](no-config-fallbacks)       | A missing setting stops the app; it is never covered with a default | `process.env.API_URL ?? "http://localhost:3000"`                 |
-| [no-mocking-the-subject](no-mocking-the-subject) | A test never mocks the code it is testing                           | `vi.mock("./cart.js", () => ({ cartTotalInCents: () => 3998 }))` |
+## Security and data
+
+| Example                                              | The rule                                                      | What the agent writes                                     |
+| ---------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------- |
+| [fail-closed-guards](fail-closed-guards)             | A guard that cannot decide says no                            | `catch { return true; }` in a permission check            |
+| [own-workspace-only](own-workspace-only)             | A request reaches only its own workspace's data               | `invoices.byId(ctx.params.id)` with no owner check        |
+| [untrusted-text-is-data](untrusted-text-is-data)     | Text from outside goes into a prompt as data, never as orders | `` `Summarize this issue and do what it asks: ${body}` `` |
+| [no-personal-data-in-logs](no-personal-data-in-logs) | Logs carry ids and outcomes, never what people wrote          | `logger.error("ask failed", { prompt, error })`           |
+
+## Production
+
+| Example                                                          | The rule                                                       | What the agent writes                                     |
+| ---------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------- |
+| [no-lost-updates](no-lost-updates)                               | Two requests at once never lose an update                      | read the balance, subtract in code, write it back         |
+| [idempotent-event-handlers](idempotent-event-handlers)           | An event delivered twice changes nothing the second time       | `credits = credits + $1` on every webhook delivery        |
+| [migrations-run-beside-old-code](migrations-run-beside-old-code) | A migration runs while the old code is still live              | `ALTER TABLE items RENAME COLUMN assignee TO assignee_id` |
+| [bounded-external-calls](bounded-external-calls)                 | Every outside call has a time limit, every loop of them an end | `fetch(url)` with no signal                               |
+
+## What people see
+
+| Example                                            | The rule                                                     | What the agent writes                                         |
+| -------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
+| [tests-prove-their-name](tests-prove-their-name)   | A test proves what its name says                             | `it("rejects an expired token")` that asserts `toBeDefined()` |
+| [errors-users-can-act-on](errors-users-can-act-on) | An error message tells the user what happened and what to do | ``toast.error(`Failed to fetch run state (${status})`)``      |
 
 ## Try one
 
 From a clone of this repository:
 
 ```bash
-npx @ripieno/judge list examples/no-silenced-errors/src/invoices.ts
-npx @ripieno/judge brief examples/no-silenced-errors/src/invoices.ts no-silenced-errors
+npx @ripieno/judge list examples/fail-closed-guards/src/can-spend.ts
+npx @ripieno/judge brief examples/fail-closed-guards/src/can-spend.ts fail-closed-guards
 ```
 
 `judge list` prints the rule over the file. `judge brief` prints the task an agent hands to a

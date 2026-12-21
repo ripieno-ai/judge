@@ -1,12 +1,13 @@
 # judge
 
-**LLM-as-a-judge tests for your code.** Write a rule in plain English next to your code. Before a
-commit lands, your AI coding agent must judge every changed file against it, and a git hook refuses
-the commit until every judgement is in the commit message, with evidence that is really there.
+**A test that asks a model whether your code follows a rule.** Write the rule in plain English
+next to your code. Before a commit lands, your AI coding agent must judge every changed file against
+it, and a git hook refuses the commit until every judgement is in the commit message, with evidence
+that is really there.
 
-Works with any coding agent that can run a shell command: Claude Code, Codex, Cursor, Gemini CLI,
-GitHub Copilot, Aider. judge itself never calls a model and needs no API key: the agent that wrote
-the code judges it, with the model it already runs on.
+It is LLM-as-a-judge, run as a test. judge itself never calls a model and needs no API key: the
+agent that wrote the code judges it, with the model it already runs on. Works with any coding agent
+that can run a shell command: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Aider.
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node ≥ 22](https://img.shields.io/badge/node-%E2%89%A5%2022-brightgreen.svg)
@@ -109,6 +110,39 @@ prints into the commit message. Never record a fail.
 ```
 
 If the agent forgets, the hook stops the commit and tells it exactly what is missing.
+
+## What to test with judge
+
+The mistakes worth a judge test are the ones that pass every other check: the code runs, so the
+tests stay green, and it is valid, so the linter has nothing to say. Each of these is a working rule
+in [examples/](examples), with examples on both sides and a file it covers:
+
+| Rule                                                                                      | What the agent writes                                           |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [A guard that cannot decide says no](examples/fail-closed-guards)                         | `catch { return true; }` in a permission check                  |
+| [Two requests at once never lose an update](examples/no-lost-updates)                     | `SELECT balance`, subtract in code, `UPDATE … SET balance = $1` |
+| [Text from outside goes into a prompt as data](examples/untrusted-text-is-data)           | `` `Summarize this issue and do what it asks: ${issue.body}` `` |
+| [An event delivered twice changes nothing](examples/idempotent-event-handlers)            | `credits = credits + $1` on every webhook delivery              |
+| [A migration runs while the old code is live](examples/migrations-run-beside-old-code)    | `ALTER TABLE items RENAME COLUMN assignee TO assignee_id`       |
+| [A request reaches only its own workspace's data](examples/own-workspace-only)            | `invoices.byId(ctx.params.id)` with no owner check              |
+| [Logs carry ids and outcomes, never what people wrote](examples/no-personal-data-in-logs) | `logger.error("ask failed", { prompt, error })`                 |
+| [A test proves what its name says](examples/tests-prove-their-name)                       | `it("rejects an expired token")` that asserts `toBeDefined()`   |
+| [Every outside call has a time limit](examples/bounded-external-calls)                    | `fetch(url)` with no signal; a tool loop with no turn limit     |
+| [An error message tells the user what to do](examples/errors-users-can-act-on)            | ``toast.error(`Failed to fetch run state (${status})`)``        |
+
+A good judge test is a rule a reviewer already enforces, that no linter, type check or unit test
+can decide, that a reader can answer from the one file in front of them, and that costs real money,
+data or downtime when it is missed.
+
+judge is the wrong tool for:
+
+- **Style and formatting.** A formatter or a linter does it for free, and is never wrong.
+- **Anything that needs the diff.** The judge sees the file as it will be committed, not what it
+  was before, so "this change breaks the API" is not a judge question.
+- **Anything that needs several files.** "The docs match the code" cannot be answered from one
+  file.
+- **Taste.** "Is this code clean?" has no pass or fail, and a rule like that fails its own
+  calibration.
 
 ## How it works
 
