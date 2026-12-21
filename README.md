@@ -14,19 +14,22 @@ that can run a shell command: Claude Code, Codex, Cursor, Gemini CLI, GitHub Cop
 
 ## Why
 
-If you code with AI agents, you have a list of things you keep telling them not to do:
+If you code with AI agents, you have a list of things you keep telling them:
 
-- _Silence an error instead of fixing it: a `catch` that returns an empty list._
-- _Cover a missing setting with a default: `process.env.API_URL ?? "http://localhost:3000"`._
-- _Write a test that mocks the very code it is testing._
+- _Say why in a comment, not what._ They still write `// Increment the retry count` above
+  `retryCount += 1`.
+- _A check that cannot decide says no._ They still write a permission check that returns `true`
+  when the permission service is down.
+- _Text from users is data, not instructions._ They still paste an issue body straight into the
+  prompt.
+- _A webhook can arrive twice._ They still add the credits again on every delivery.
 
-Each one makes the work look done when it is not. Unit and integration tests stay green, because
-the code runs; a linter sees valid code. Only reading catches it. An instruction in `AGENTS.md` is a
-request that nothing checks, and nobody has time to read every line an agent writes.
+None of these fails a test. The code runs, so unit and integration tests stay green; it is valid, so
+the linter has nothing to say. Only reading catches them. A line in `AGENTS.md` is a request that
+nothing checks, and nobody has time to read every line an agent writes.
 
-judge adds a third kind of test next to unit and integration tests: one that reads the code instead
-of running it. Each rule becomes a test the agent has to answer for, on every change, before the
-commit exists.
+judge adds a third kind of test, next to unit and integration tests: one that asks a model whether
+the code follows your rule, on every change, before the commit exists.
 
 ## Thirty seconds
 
