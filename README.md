@@ -86,7 +86,6 @@ mkdir -p .claude/skills/judge && npx judge skill > .claude/skills/judge/SKILL.md
 Then add to `AGENTS.md` or `CLAUDE.md`:
 
 ```md
-Before you edit a file, read the rules over it: `judge list <file>`.
 Before you commit, run `judge pending`, judge every item it lists, and write the trailer lines it
 prints into the commit message. Never record a fail.
 ```

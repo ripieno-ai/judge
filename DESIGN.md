@@ -174,9 +174,8 @@ Exit codes: `0` nothing missing, `1` the gate refused, `2` usage or repository e
 - **git `commit-msg`** — `judge verify "$1"`, in the team's own hook runner (lefthook, husky) or
   `.git/hooks/commit-msg`. `judge init` prints the snippets; `judge init --hook` writes the plain git
   hook when none exists.
-- **Agent skill** — `skills/judge/SKILL.md` (Agent Skills format) teaches any agent the flow: read
-  the rules before editing (`judge list`), judge before committing (`judge pending`), write the
-  trailers, never record a fail. A short snippet for `AGENTS.md` / `CLAUDE.md` points to it. If an
+- **Agent skill** — `skills/judge/SKILL.md` (Agent Skills format) teaches any agent the flow: judge
+  before committing (`judge pending`), write the trailers, never record a fail. A short snippet for `AGENTS.md` / `CLAUDE.md` points to it. If an
   agent skips the skill, the hook stops the commit and its message says what to do.
 
 ## 9. Package and code

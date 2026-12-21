@@ -20,7 +20,6 @@ Teach your coding agent the flow (any agent that reads skills):
 
 and add to AGENTS.md / CLAUDE.md:
 
-  Before you edit a file, read the rules over it: \`judge list <file>\`.
   Before you commit, run \`judge pending\`, judge every item it lists, and
   write the trailer lines it prints into the commit message. Never record a fail.
 `;

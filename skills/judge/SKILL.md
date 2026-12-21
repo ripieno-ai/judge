@@ -9,11 +9,6 @@ This repository keeps rules that only reading can decide — `__judges__/<rule>.
 and everything below it; `<name>.judge.md` covers one sibling file. A git hook refuses a commit
 unless its message carries a judgement for every changed file × every rule over it.
 
-## Before you edit
-
-Run `judge list <file>` and read the rules it prints. Writing code that keeps them is cheaper than
-fixing it after a fail.
-
 ## Before you commit
 
 1. Stage your changes, then run `judge pending`. It lists every judgement the commit needs.
