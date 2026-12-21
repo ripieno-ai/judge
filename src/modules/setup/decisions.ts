@@ -14,9 +14,11 @@ export const SETUP_GUIDE = `Gate commits with judge:
   husky         echo 'npx judge verify "$1"' > .husky/commit-msg
   CI            npx judge verify --range origin/main..HEAD
 
-Teach your coding agent the flow (any agent that reads skills):
+Teach your coding agent the flow (Claude Code, Codex, Cursor and others):
 
-  mkdir -p .claude/skills/judge && npx judge skill > .claude/skills/judge/SKILL.md
+  npx skills add ripieno-ai/judge
+
+(\`npx judge skill\` prints the same SKILL.md, matching this version.)
 
 and add to AGENTS.md / CLAUDE.md:
 

@@ -80,8 +80,12 @@ through. More in [examples/](examples).
 ```bash
 npm install --save-dev @ripieno/judge
 npx judge init --hook          # writes .git/hooks/commit-msg (or add `judge verify {1}` to lefthook / husky)
-mkdir -p .claude/skills/judge && npx judge skill > .claude/skills/judge/SKILL.md
+npx skills add ripieno-ai/judge   # installs the agent skill for Claude Code, Codex, Cursor and others
 ```
+
+The skill is a plain [Agent Skills](https://agentskills.io) `SKILL.md` under `skills/judge/`, so the
+[`skills`](https://github.com/vercel-labs/skills) CLI finds it. `npx judge skill` prints the same
+file, matching the installed version, if you would rather place it yourself.
 
 Then add to `AGENTS.md` or `CLAUDE.md`:
 
