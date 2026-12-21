@@ -1,0 +1,72 @@
+{
+  "name": "@ripieno/judge",
+  "version": "0.1.0",
+  "description": "LLM-as-a-judge tests for your code: plain-English rules your AI coding agent (Claude Code, Codex, Cursor, Gemini CLI) must judge before every git commit.",
+  "keywords": [
+    "llm-as-a-judge",
+    "llm",
+    "ai-code-review",
+    "code-review",
+    "ai-agents",
+    "coding-agent",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "agents-md",
+    "agent-skills",
+    "git-hooks",
+    "commit-msg",
+    "pre-commit",
+    "guardrails",
+    "code-quality",
+    "testing",
+    "static-analysis",
+    "ai-safety"
+  ],
+  "homepage": "https://github.com/ripieno-ai/judge#readme",
+  "bugs": {
+    "url": "https://github.com/ripieno-ai/judge/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ripieno-ai/judge.git"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "judge": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "skills",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint .",
+    "test": "tsc -p tsconfig.build.json && vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "prettier": "^3.10.3",
+    "prettier-plugin-packagejson": "^3.1.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
